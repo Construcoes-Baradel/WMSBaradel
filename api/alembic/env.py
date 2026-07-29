@@ -8,6 +8,8 @@ from app.core.database import Base, URL_BANCO
 # Importar todos os modelos aqui
 from app.produto.model import Produto
 
+from app.localizacao.model import Localizacao
+
 config = context.config
 
 # Utiliza a mesma URL da aplicação

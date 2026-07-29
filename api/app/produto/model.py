@@ -3,8 +3,10 @@ from sqlalchemy.sql import func
 
 from app.core.database import Base
 
+from app.core.audit import AuditMixin
 
-class Produto(Base):
+
+class Produto(Base, AuditMixin):
     __tablename__ = "produto"
 
     sku = Column(String(100), primary_key=True)
