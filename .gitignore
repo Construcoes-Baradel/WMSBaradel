@@ -1,0 +1,45 @@
+# ========================================
+# Python / FastAPI
+# ========================================
+
+api/.venv/
+api/.env
+
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Alembic
+api/alembic/__pycache__/
+api/alembic/versions/__pycache__/
+
+# ========================================
+# Flutter
+# ========================================
+
+app/.dart_tool/
+app/build/
+
+# Flutter plugin symlinks
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+
+# ========================================
+# IDEs
+# ========================================
+
+.vscode/
+.idea/
+
+# ========================================
+# Logs
+# ========================================
+
+*.log
+
+# ========================================
+# Sistema
+# ========================================
+
+.DS_Store
+Thumbs.db
