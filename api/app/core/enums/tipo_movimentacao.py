@@ -1,0 +1,9 @@
+from enum import Enum
+
+
+class TipoMovimentacao(str, Enum):
+    ENTRADA = "ENTRADA"
+    SAIDA = "SAIDA"
+    TRANSFERENCIA = "TRANSFERENCIA"
+    AJUSTE_POSITIVO = "AJUSTE_POSITIVO"
+    AJUSTE_NEGATIVO = "AJUSTE_NEGATIVO"

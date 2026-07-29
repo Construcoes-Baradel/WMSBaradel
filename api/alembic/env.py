@@ -9,6 +9,7 @@ from app.core.database import Base, URL_BANCO
 from app.produto.model import Produto
 from app.localizacao.model import Localizacao
 from app.produto_localizacao.model import ProdutoLocalizacao
+from app.movimentacao.model import MovimentacaoEstoque
 
 config = context.config
 
