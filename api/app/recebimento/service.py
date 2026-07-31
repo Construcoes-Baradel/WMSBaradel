@@ -8,6 +8,10 @@ from app.recebimento.schema import (
     RecebimentoResponse,
 )
 
+from app.localizacao.repository import LocalizacaoRepository
+
+from fastapi import HTTPException
+
 
 class RecebimentoService:
 
@@ -17,9 +21,20 @@ class RecebimentoService:
         dados: RecebimentoCreate,
     ) -> RecebimentoResponse:
 
+        localizacao = LocalizacaoRepository.buscar_por_codigo(
+            db,
+            dados.localizacao_codigo,
+        )
+
+        if not localizacao:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Localização '{dados.localizacao_codigo}' não encontrada.",
+            )
+
         movimentacao = MovimentacaoCreate(
             produto_sku=dados.produto_sku,
-            localizacao_id=dados.localizacao_id,
+            localizacao_id=localizacao.id,
             tipo_movimentacao=TipoMovimentacao.ENTRADA,
             quantidade=dados.quantidade,
             observacao=dados.observacao,

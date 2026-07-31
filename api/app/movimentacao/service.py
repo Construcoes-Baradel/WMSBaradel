@@ -15,6 +15,7 @@ class MovimentacaoService:
     def criar(
         db: Session,
         dados: MovimentacaoCreate,
+        commit: bool = True,
     ) -> MovimentacaoEstoque:
 
         if dados.quantidade <= 0:
@@ -69,10 +70,16 @@ class MovimentacaoService:
             usuario=dados.usuario,
         )
 
-        return MovimentacaoRepository.criar(
+        movimentacao = MovimentacaoRepository.criar(
             db,
             movimentacao,
         )
+
+        if commit:
+            db.commit()
+            db.refresh(movimentacao)
+
+        return movimentacao
 
     @staticmethod
     def buscar_por_id(

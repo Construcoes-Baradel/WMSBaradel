@@ -14,6 +14,8 @@ from app.recebimento.router import router as recebimento_router
 
 from app.expedicao.router import router as expedicao_router
 
+from app.transferencia.router import router as transferencia_router
+
 app = FastAPI(
     title="WMS Baradel API",
     version="Build0003",
@@ -27,6 +29,7 @@ app.include_router(movimentacao_router)
 app.include_router(estoque_router)
 app.include_router(recebimento_router)
 app.include_router(expedicao_router)
+app.include_router(transferencia_router)
 
 @app.get("/")
 def raiz():

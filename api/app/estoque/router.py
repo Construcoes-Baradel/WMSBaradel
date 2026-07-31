@@ -12,17 +12,17 @@ router = APIRouter(
 
 
 @router.get(
-    "/saldo/{sku}/{localizacao_id}",
+    "/saldo/{sku}/{localizacao_codigo}",
     response_model=SaldoEstoqueResponse,
 )
 def consultar_saldo(
     sku: str,
-    localizacao_id: int,
+    localizacao_codigo: str,
     db: Session = Depends(get_db),
 ):
 
     return EstoqueService.consultar_saldo(
-        db,
-        sku,
-        localizacao_id,
+        db=db,
+        sku=sku,
+        localizacao_codigo=localizacao_codigo,
     )

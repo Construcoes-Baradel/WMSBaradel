@@ -1,6 +1,9 @@
+from fastapi import HTTPException
+from sqlalchemy.orm import Session
+
 from app.estoque.schema import SaldoEstoqueResponse
 from app.movimentacao.service import MovimentacaoService
-from sqlalchemy.orm import Session
+from app.localizacao.repository import LocalizacaoRepository
 
 
 class EstoqueService:
@@ -9,17 +12,28 @@ class EstoqueService:
     def consultar_saldo(
         db: Session,
         sku: str,
-        localizacao_id: int,
+        localizacao_codigo: str,
     ) -> SaldoEstoqueResponse:
 
-        saldo = MovimentacaoService.calcular_saldo(
+        localizacao = LocalizacaoRepository.buscar_por_codigo(
             db,
-            sku,
-            localizacao_id,
+            localizacao_codigo,
+        )
+
+        if not localizacao:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Localização '{localizacao_codigo}' não encontrada.",
+            )
+
+        saldo = MovimentacaoService.calcular_saldo(
+            db=db,
+            sku=sku,
+            localizacao_id=localizacao.id,
         )
 
         return SaldoEstoqueResponse(
             produto_sku=sku,
-            localizacao_id=localizacao_id,
+            localizacao_codigo=localizacao.codigo,
             saldo=saldo,
         )

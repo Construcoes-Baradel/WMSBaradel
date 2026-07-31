@@ -12,8 +12,7 @@ class MovimentacaoRepository:
     ) -> MovimentacaoEstoque:
 
         db.add(movimentacao)
-        db.commit()
-        db.refresh(movimentacao)
+        db.flush()
 
         return movimentacao
 

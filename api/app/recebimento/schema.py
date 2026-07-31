@@ -5,11 +5,10 @@ from pydantic import BaseModel, Field
 
 class RecebimentoCreate(BaseModel):
     produto_sku: str = Field(..., min_length=1, max_length=100)
-    localizacao_id: int
+    localizacao_codigo: str = Field(..., min_length=1, max_length=100)
     quantidade: int = Field(..., gt=0)
     observacao: Optional[str] = None
     usuario: Optional[str] = None
-
 
 class RecebimentoResponse(BaseModel):
     mensagem: str

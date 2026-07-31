@@ -55,3 +55,15 @@ class LocalizacaoRepository:
     ) -> None:
         db.delete(localizacao)
         db.commit()
+
+    @staticmethod
+    def buscar_por_codigo(
+        db: Session,
+        codigo: str,
+    ):
+
+        return (
+            db.query(Localizacao)
+            .filter(Localizacao.codigo == codigo)
+            .first()
+        )
