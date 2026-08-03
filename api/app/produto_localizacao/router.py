@@ -1,12 +1,20 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.auth.dependencies import get_current_user
 from app.core.database import get_db
+
 from app.produto_localizacao.schema import (
     ProdutoLocalizacaoCreate,
     ProdutoLocalizacaoResponse,
 )
-from app.produto_localizacao.service import ProdutoLocalizacaoService
+
+from app.produto_localizacao.service import (
+    ProdutoLocalizacaoService,
+)
+
+from app.usuario.model import Usuario
+
 
 router = APIRouter(
     prefix="/produto-localizacao",
@@ -21,6 +29,7 @@ router = APIRouter(
 def criar(
     dados: ProdutoLocalizacaoCreate,
     db: Session = Depends(get_db),
+    usuario: Usuario = Depends(get_current_user),
 ):
 
     service = ProdutoLocalizacaoService(db)
@@ -46,6 +55,7 @@ def criar(
 def buscar_por_id(
     id: int,
     db: Session = Depends(get_db),
+    usuario: Usuario = Depends(get_current_user),
 ):
 
     service = ProdutoLocalizacaoService(db)
@@ -68,6 +78,7 @@ def buscar_por_id(
 def listar_por_produto(
     produto_sku: str,
     db: Session = Depends(get_db),
+    usuario: Usuario = Depends(get_current_user),
 ):
 
     service = ProdutoLocalizacaoService(db)
@@ -82,6 +93,7 @@ def listar_por_produto(
 def listar_por_localizacao(
     localizacao_id: int,
     db: Session = Depends(get_db),
+    usuario: Usuario = Depends(get_current_user),
 ):
 
     service = ProdutoLocalizacaoService(db)
@@ -95,6 +107,7 @@ def listar_por_localizacao(
 def remover(
     id: int,
     db: Session = Depends(get_db),
+    usuario: Usuario = Depends(get_current_user),
 ):
 
     service = ProdutoLocalizacaoService(db)

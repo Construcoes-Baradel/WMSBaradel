@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.auth.dependencies import get_current_user
 from app.core.database import get_db
 from app.produto.schema import (
     ProdutoCreate,
@@ -8,6 +9,7 @@ from app.produto.schema import (
     ProdutoUpdate,
 )
 from app.produto.service import ProdutoService
+from app.usuario.model import Usuario
 
 router = APIRouter(
     prefix="/produtos",
@@ -21,6 +23,7 @@ service = ProdutoService()
 def criar_produto(
     dados: ProdutoCreate,
     db: Session = Depends(get_db),
+    usuario: Usuario = Depends(get_current_user),
 ):
     try:
         return service.criar(db, dados)
@@ -31,6 +34,7 @@ def criar_produto(
 @router.get("/", response_model=list[ProdutoResponse])
 def listar_produtos(
     db: Session = Depends(get_db),
+    usuario: Usuario = Depends(get_current_user),
 ):
     return service.listar(db)
 
@@ -39,6 +43,7 @@ def listar_produtos(
 def buscar_produto(
     sku: str,
     db: Session = Depends(get_db),
+    usuario: Usuario = Depends(get_current_user),
 ):
     produto = service.buscar_por_sku(db, sku)
 
@@ -56,6 +61,7 @@ def atualizar_produto(
     sku: str,
     dados: ProdutoUpdate,
     db: Session = Depends(get_db),
+    usuario: Usuario = Depends(get_current_user),
 ):
     try:
         return service.atualizar(db, sku, dados)

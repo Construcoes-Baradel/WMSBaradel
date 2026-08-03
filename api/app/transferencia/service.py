@@ -11,6 +11,7 @@ from app.transferencia.schema import (
 )
 
 from app.localizacao.repository import LocalizacaoRepository
+from app.usuario.model import Usuario
 
 
 class TransferenciaService:
@@ -19,6 +20,7 @@ class TransferenciaService:
     def transferir(
         db: Session,
         dados: TransferenciaCreate,
+        usuario: Usuario,
     ) -> TransferenciaResponse:
 
         localizacao_origem = LocalizacaoRepository.buscar_por_codigo(
@@ -59,7 +61,7 @@ class TransferenciaService:
                     tipo_movimentacao=TipoMovimentacao.SAIDA,
                     quantidade=dados.quantidade,
                     observacao=dados.observacao,
-                    usuario=dados.usuario,
+                    usuario=usuario.login,
                 ),
                 commit=False,
             )
@@ -72,7 +74,7 @@ class TransferenciaService:
                     tipo_movimentacao=TipoMovimentacao.ENTRADA,
                     quantidade=dados.quantidade,
                     observacao=dados.observacao,
-                    usuario=dados.usuario,
+                    usuario=usuario.login,
                 ),
                 commit=False,
             )

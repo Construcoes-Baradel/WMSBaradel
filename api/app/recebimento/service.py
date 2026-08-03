@@ -12,6 +12,8 @@ from app.localizacao.repository import LocalizacaoRepository
 
 from fastapi import HTTPException
 
+from app.usuario.model import Usuario
+
 
 class RecebimentoService:
 
@@ -19,6 +21,7 @@ class RecebimentoService:
     def receber(
         db: Session,
         dados: RecebimentoCreate,
+        usuario: Usuario,
     ) -> RecebimentoResponse:
 
         localizacao = LocalizacaoRepository.buscar_por_codigo(
@@ -38,7 +41,7 @@ class RecebimentoService:
             tipo_movimentacao=TipoMovimentacao.ENTRADA,
             quantidade=dados.quantidade,
             observacao=dados.observacao,
-            usuario=dados.usuario,
+            usuario=usuario.login,
         )
 
         resultado = MovimentacaoService.criar(

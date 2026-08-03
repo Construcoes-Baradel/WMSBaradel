@@ -10,6 +10,8 @@ from app.expedicao.schema import (
 
 from app.localizacao.repository import LocalizacaoRepository
 
+from app.usuario.model import Usuario
+
 
 class ExpedicaoService:
 
@@ -17,6 +19,7 @@ class ExpedicaoService:
     def expedir(
         db: Session,
         dados: ExpedicaoCreate,
+        usuario: Usuario,
     ) -> ExpedicaoResponse:
 
         localizacao = LocalizacaoRepository.buscar_por_codigo(
@@ -36,7 +39,7 @@ class ExpedicaoService:
             tipo_movimentacao=TipoMovimentacao.SAIDA,
             quantidade=dados.quantidade,
             observacao=dados.observacao,
-            usuario=dados.usuario,
+            usuario=usuario.login,
         )
 
         resultado = MovimentacaoService.criar(

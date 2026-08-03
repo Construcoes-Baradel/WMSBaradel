@@ -1,15 +1,32 @@
-from typing import Optional
-
 from pydantic import BaseModel, Field
 
 
 class ExpedicaoCreate(BaseModel):
-    produto_sku: str = Field(..., min_length=1, max_length=100)
-    localizacao_codigo: str = Field(..., min_length=1, max_length=100)
-    quantidade: int = Field(..., gt=0)
-    observacao: Optional[str] = None
-    usuario: Optional[str] = None
-    
+
+    produto_sku: str = Field(
+        ...,
+        min_length=1,
+        max_length=100,
+    )
+
+    localizacao_codigo: str = Field(
+        ...,
+        min_length=1,
+        max_length=50,
+    )
+
+    quantidade: int = Field(
+        ...,
+        gt=0,
+    )
+
+    observacao: str | None = Field(
+        default=None,
+        max_length=255,
+    )
+
+
 class ExpedicaoResponse(BaseModel):
+
     mensagem: str
     movimentacao_id: int

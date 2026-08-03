@@ -9,19 +9,17 @@ from app.produto_localizacao.router import (
 )
 from app.movimentacao.router import router as movimentacao_router
 from app.estoque.router import router as estoque_router
-
 from app.recebimento.router import router as recebimento_router
-
 from app.expedicao.router import router as expedicao_router
-
 from app.transferencia.router import router as transferencia_router
+from app.usuario.router import router as usuario_router
+from app.auth.router import router as auth_router
 
 app = FastAPI(
     title="WMS Baradel API",
     version="Build0003",
 )
 
-# Registra as rotas
 app.include_router(produto_router)
 app.include_router(localizacao_router)
 app.include_router(produto_localizacao_router)
@@ -30,6 +28,9 @@ app.include_router(estoque_router)
 app.include_router(recebimento_router)
 app.include_router(expedicao_router)
 app.include_router(transferencia_router)
+app.include_router(usuario_router)
+app.include_router(auth_router)
+
 
 @app.get("/")
 def raiz():
