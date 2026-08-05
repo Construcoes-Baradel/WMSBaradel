@@ -1,7 +1,24 @@
 from fastapi import FastAPI
 
 from app.core.database import Base, engine
+
+# ===========================
+# Models
+# ===========================
 from app.produto import model
+from app.localizacao import model
+from app.produto_localizacao import model
+from app.movimentacao import model
+from app.usuario import model
+
+# BUILD0013
+from app.inventario import model
+from app.inventario import item_model
+from app.inventario import contagem_model
+
+# ===========================
+# Routers
+# ===========================
 from app.produto.router import router as produto_router
 from app.localizacao.router import router as localizacao_router
 from app.produto_localizacao.router import (
@@ -14,10 +31,11 @@ from app.expedicao.router import router as expedicao_router
 from app.transferencia.router import router as transferencia_router
 from app.usuario.router import router as usuario_router
 from app.auth.router import router as auth_router
+from app.inventario.router import router as inventario_router
 
 app = FastAPI(
     title="WMS Baradel API",
-    version="Build0003",
+    version="Build0013",
 )
 
 app.include_router(produto_router)
@@ -30,6 +48,7 @@ app.include_router(expedicao_router)
 app.include_router(transferencia_router)
 app.include_router(usuario_router)
 app.include_router(auth_router)
+app.include_router(inventario_router)
 
 
 @app.get("/")
