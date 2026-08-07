@@ -1,8 +1,10 @@
 from sqlalchemy.orm import Session, joinedload
 
 from app.guia_devolucao.model import GuiaDevolucao
-from app.trocas_devolucoes.troca_model import TrocaDevolucao
-
+from app.trocas_devolucoes.troca_model import (
+    TrocaDevolucao,
+    StatusTrocaDevolucao,
+)
 
 class GuiaDevolucaoRepository:
 
