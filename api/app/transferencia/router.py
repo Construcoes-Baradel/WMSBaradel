@@ -20,6 +20,7 @@ router = APIRouter(
 @router.post(
     "/",
     response_model=TransferenciaResponse,
+    status_code=201,
 )
 
 def transferir(

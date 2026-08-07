@@ -23,6 +23,7 @@ router = APIRouter(
 @router.post(
     "/",
     response_model=RecebimentoResponse,
+    status_code=201,
 )
 def receber(
     dados: RecebimentoCreate,

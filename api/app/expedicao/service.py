@@ -12,6 +12,7 @@ from app.localizacao.repository import LocalizacaoRepository
 
 from app.usuario.model import Usuario
 
+from fastapi import HTTPException
 
 class ExpedicaoService:
 
@@ -21,6 +22,13 @@ class ExpedicaoService:
         dados: ExpedicaoCreate,
         usuario: Usuario,
     ) -> ExpedicaoResponse:
+
+        if dados.quantidade <= 0:
+            raise HTTPException(
+                status_code=400,
+                detail="A quantidade deve ser maior que zero.",
+            )
+
 
         localizacao = LocalizacaoRepository.buscar_por_codigo(
             db,

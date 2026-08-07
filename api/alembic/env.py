@@ -5,11 +5,23 @@ from sqlalchemy import engine_from_config, pool
 
 from app.core.database import Base, URL_BANCO
 
-# Importar todos os modelos aqui
+from app.usuario.model import Usuario
+
 from app.produto.model import Produto
 from app.localizacao.model import Localizacao
 from app.produto_localizacao.model import ProdutoLocalizacao
+
 from app.movimentacao.model import MovimentacaoEstoque
+
+from app.inventario.model import Inventario
+from app.inventario.item_model import InventarioItem
+from app.inventario.contagem_model import InventarioContagem
+
+from app.fornecedor.model import Fornecedor
+from app.trocas_devolucoes.motivo_model import MotivoDevolucao
+from app.trocas_devolucoes.troca_model import TrocaDevolucao
+
+from app.guia_devolucao.model import GuiaDevolucao
 
 config = context.config
 

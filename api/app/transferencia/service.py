@@ -90,7 +90,6 @@ class TransferenciaService:
                 movimentacao_entrada_id=entrada.id,
             )
 
-        except Exception:
-
+        except Exception as e:
             db.rollback()
-            raise
+            raise e

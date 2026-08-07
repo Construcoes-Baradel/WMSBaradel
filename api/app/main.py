@@ -32,6 +32,11 @@ from app.transferencia.router import router as transferencia_router
 from app.usuario.router import router as usuario_router
 from app.auth.router import router as auth_router
 from app.inventario.router import router as inventario_router
+from app.fornecedor.router import router as fornecedor_router
+from app.trocas_devolucoes.motivo_router import router as motivo_router
+from app.trocas_devolucoes.troca_router import router as troca_router
+from app.guia_devolucao.router import router as guia_devolucao_router
+from app.dashboard.router import router as dashboard_router
 
 app = FastAPI(
     title="WMS Baradel API",
@@ -49,6 +54,11 @@ app.include_router(transferencia_router)
 app.include_router(usuario_router)
 app.include_router(auth_router)
 app.include_router(inventario_router)
+app.include_router(fornecedor_router)
+app.include_router(motivo_router)
+app.include_router(troca_router)
+app.include_router(guia_devolucao_router)
+app.include_router(dashboard_router)
 
 
 @app.get("/")

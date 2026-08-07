@@ -9,6 +9,7 @@ from app.core.database import Base
 
 if TYPE_CHECKING:
     from app.produto_localizacao.model import ProdutoLocalizacao
+    from app.trocas_devolucoes.troca_model import TrocaDevolucao
 
 
 class Produto(Base, AuditMixin):
@@ -53,4 +54,9 @@ class Produto(Base, AuditMixin):
         "ProdutoLocalizacao",
         back_populates="produto",
         cascade="all, delete-orphan",
+    )
+
+    trocas_devolucao = relationship(
+        "TrocaDevolucao",
+        back_populates="produto",
     )

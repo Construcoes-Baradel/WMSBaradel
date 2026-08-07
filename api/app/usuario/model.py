@@ -3,6 +3,13 @@ from sqlalchemy.sql import func
 
 from app.core.database import Base
 
+from typing import TYPE_CHECKING
+
+from sqlalchemy.orm import relationship
+
+if TYPE_CHECKING:
+    from app.trocas_devolucoes.troca_model import TrocaDevolucao
+
 
 class Usuario(Base):
     __tablename__ = "usuario"
@@ -46,4 +53,9 @@ class Usuario(Base):
         server_default=func.now(),
         onupdate=func.now(),
         nullable=False,
+    )
+
+    trocas_devolucao = relationship(
+        "TrocaDevolucao",
+        back_populates="usuario",
     )

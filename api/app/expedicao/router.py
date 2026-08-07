@@ -20,6 +20,8 @@ router = APIRouter(
 @router.post(
     "/",
     response_model=ExpedicaoResponse,
+    status_code=201,
+    summary="Realizar expedição de produto",
 )
 
 def expedir(
